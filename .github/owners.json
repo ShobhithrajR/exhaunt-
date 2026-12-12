@@ -1,6 +1,6 @@
 {
   "A": {
-    "github": "REPLACE_A",
+    "github": "Shreyas-a-j",
     "paths": [
       "starforge/__init__.py",
       "starforge/contracts.py",
@@ -29,7 +29,7 @@
     ]
   },
   "B": {
-    "github": "REPLACE_B",
+    "github": "ShobhithrajR",
     "paths": [
       "starforge/data/",
       "dashboard/",
@@ -37,7 +37,7 @@
     ]
   },
   "C": {
-    "github": "REPLACE_C",
+    "github": "piyu859",
     "paths": [
       "starforge/detect/",
       "starforge/pair/",
@@ -46,7 +46,7 @@
     ]
   },
   "D": {
-    "github": "REPLACE_D",
+    "github": "guravsamruddhi2006-maker",
     "paths": [
       "starforge/vet/",
       "starforge/validate/",

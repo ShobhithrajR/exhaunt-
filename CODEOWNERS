@@ -1,12 +1,3 @@
-# Replace REPLACE_* with the four GitHub logins before the first pull request.
+# The repository owner reviews every path; contributors work from forks.
 # Format: path-pattern  @github-login
-*                     @REPLACE_A
-
-/starforge/data/      @REPLACE_B
-/dashboard/           @REPLACE_B
-
-/starforge/detect/    @REPLACE_C
-/starforge/pair/      @REPLACE_C
-
-/starforge/vet/       @REPLACE_D
-/starforge/validate/  @REPLACE_D
+*                     @Shreyas-a-j

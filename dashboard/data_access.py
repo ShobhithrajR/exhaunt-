@@ -1,0 +1,132 @@
+"""Read-only access to StarForge result files. OWNER: B.
+
+Pure numpy/stdlib on purpose: this module is unit-testable without Streamlit and
+without pandas. The dashboard folds and bins only for display; it never recomputes
+science.
+"""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[1]
+RESULTS_DIR = ROOT / "results"
+STUB_DIR = ROOT / "fixtures" / "stub_results"
+
+
+def results_dir() -> Path:
+    """Real results when they exist, otherwise the committed dashboard fixture."""
+    if (RESULTS_DIR / "candidates.json").exists():
+        return RESULTS_DIR
+    return STUB_DIR
+
+
+def is_stub() -> bool:
+    return results_dir() == STUB_DIR
+
+
+def load_json(name, default=None):
+    path = results_dir() / name
+    if not path.exists():
+        return default
+    try:
+        return json.loads(path.read_text())
+    except (json.JSONDecodeError, OSError):
+        return default
+
+
+def load_candidates() -> list[dict]:
+    return list(load_json("candidates.json", []) or [])
+
+
+def load_accuracy() -> dict | None:
+    return load_json("accuracy.json")
+
+
+def load_pair_summary() -> dict | None:
+    return load_json("pair_summary.json")
+
+
+def load_table(name):
+    """Optional parquet table; None when absent or pandas/pyarrow is unavailable."""
+    path = results_dir() / name
+    if not path.exists():
+        return None
+    try:
+        import pandas as pd
+
+        return pd.read_parquet(path)
+    except Exception:  # noqa: BLE001 - optional panel, never a crash
+        return None
+
+
+def star_slug(candidate: dict) -> str:
+    from starforge.contracts import slugify
+
+    return slugify(str(candidate.get("star_id", "")))
+
+
+def load_star_curve(candidate: dict):
+    """Return the arrays stored for a candidate's star, or None."""
+    path = results_dir() / "stars" / f"{star_slug(candidate)}.npz"
+    if not path.exists():
+        return None
+    data = np.load(path)
+    return {key: np.asarray(data[key], dtype=float) for key in data.files}
+
+
+def fold(time, flux, period, t0):
+    """Phase-fold onto [-0.5, 0.5) phase units and sort by phase."""
+    time = np.asarray(time, dtype=float)
+    flux = np.asarray(flux, dtype=float)
+    try:
+        period = float(period)
+        t0 = float(t0)
+    except (TypeError, ValueError):
+        return np.array([]), np.array([])
+    if not np.isfinite(period) or period <= 0 or not np.isfinite(t0):
+        return np.array([]), np.array([])
+    phase = ((time - float(t0) + 0.5 * period) % period) / period - 0.5
+    order = np.argsort(phase)
+    return phase[order], flux[order]
+
+
+def bin_folded(phase, flux, n_bins=70):
+    """Equal-width bins over [-0.5, 0.5). Empty bins are NaN."""
+    phase = np.asarray(phase, dtype=float)
+    flux = np.asarray(flux, dtype=float)
+    edges = np.linspace(-0.5, 0.5, int(n_bins) + 1)
+    centres = 0.5 * (edges[:-1] + edges[1:])
+    mean = np.full(len(centres), np.nan)
+    err = np.full(len(centres), np.nan)
+    count = np.zeros(len(centres), dtype=int)
+    if phase.size == 0:
+        return centres, mean, err, count
+    index = np.clip(np.digitize(phase, edges) - 1, 0, len(centres) - 1)
+    for i in range(len(centres)):
+        values = flux[index == i]
+        count[i] = values.size
+        if values.size:
+            mean[i] = float(np.mean(values))
+            if values.size > 1:
+                err[i] = float(np.std(values, ddof=1) / np.sqrt(values.size))
+    return centres, mean, err, count
+
+
+def confidence_interval(candidate: dict):
+    """Dashboard interval from the stored FAP bounds, when present."""
+    hi = candidate.get("fap_hi")
+    lo = candidate.get("fap_lo")
+    if hi is None or lo is None:
+        return float("nan"), float("nan")
+    return 1.0 - float(hi), 1.0 - float(lo)
+
+
+def tier_counts(candidates) -> dict:
+    counts = {"candidate": 0, "warning": 0, "likely_fp": 0}
+    for cand in candidates:
+        tier = cand.get("tier", "")
+        counts[tier] = counts.get(tier, 0) + 1
+    return counts

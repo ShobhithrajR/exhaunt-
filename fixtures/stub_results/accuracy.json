@@ -1,0 +1,68 @@
+{
+  "n_planets": 30,
+  "n_eb": 15,
+  "n_quiet": 30,
+  "n_null": 200,
+  "far": 0.01,
+  "sde_threshold": 7.8,
+  "detector": "tls",
+  "generated": "2026-12-12",
+  "recall": {
+    "k": 24,
+    "n": 30,
+    "value": 0.8,
+    "ci": [
+      0.614,
+      0.923
+    ]
+  },
+  "precision_at": {
+    "10": {
+      "k": 9,
+      "n": 10,
+      "value": 0.9,
+      "ci": [
+        0.555,
+        0.997
+      ]
+    },
+    "20": {
+      "k": 15,
+      "n": 20,
+      "value": 0.75,
+      "ci": [
+        0.509,
+        0.913
+      ]
+    }
+  },
+  "period_accuracy": {
+    "k": 20,
+    "n": 24,
+    "value": 0.833,
+    "ci": [
+      0.626,
+      0.953
+    ]
+  },
+  "eb_rejected": {
+    "k": 13,
+    "n": 15,
+    "value": 0.867,
+    "ci": [
+      0.595,
+      0.983
+    ]
+  },
+  "quiet_false_alarm": {
+    "k": 2,
+    "n": 30,
+    "value": 0.067,
+    "ci": [
+      0.008,
+      0.221
+    ]
+  },
+  "stub": true,
+  "source": "fixtures/stub_results: display fixture only, not a measured result"
+}

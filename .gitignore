@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+build/
+dist/
+
+# Secrets and local settings
+.env
+.env.*
+.streamlit/secrets.toml
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/
+
+# Generated science outputs (regenerate with run_pipeline.py)
+results/*
+!results/.gitkeep
+!results/README.md
+
+# Downloaded light curves (re-download or rebuild from cache)
+data/cache/*
+!data/cache/.gitkeep
+!data/cache/README.md
+
+# Optional run products
+*.parquet
+!fixtures/stub_results/*.parquet
+*.log

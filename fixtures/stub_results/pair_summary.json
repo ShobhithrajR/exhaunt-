@@ -1,0 +1,27 @@
+{
+  "star_id": "EPIC 212700926",
+  "mission": "k2",
+  "pair_found": true,
+  "periods": [
+    9.4883,
+    9.4835
+  ],
+  "lam": null,
+  "dP_hat": null,
+  "signal_lost": true,
+  "verdict": {
+    "label": "abstain",
+    "lam": null,
+    "p_value": null,
+    "power": null,
+    "notes": {
+      "reason": "scaffold stub: pair controls not calibrated"
+    }
+  },
+  "power_check": {
+    "delta_P_days": 0.0048,
+    "required_timing_precision_days": null
+  },
+  "note": "display fixture; replace with results/pair_summary.json from a real run",
+  "stub": true
+}

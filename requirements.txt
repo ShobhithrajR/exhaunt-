@@ -1,0 +1,17 @@
+numpy
+scipy
+pandas
+pyarrow
+pyyaml
+astropy
+lightkurve
+wotan
+transitleastsquares==1.32
+celerite2
+batman-package
+numba
+joblib
+matplotlib
+streamlit
+pytest
+astroquery

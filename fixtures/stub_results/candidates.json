@@ -1,0 +1,233 @@
+[
+  {
+    "star_id": "KIC 11904151",
+    "period": 5.0,
+    "period_err": 2e-05,
+    "t0": 1.2,
+    "duration": 0.12,
+    "depth": 0.003,
+    "snr": 12.4,
+    "sde": 9.8,
+    "n_transits": 14,
+    "detector": "tls",
+    "fap": 0.002,
+    "confidence": 0.998,
+    "fap_lo": 0.0002,
+    "fap_hi": 0.006,
+    "tier": "candidate",
+    "rank": 1,
+    "notes": "stub fixture: injected planet recovered",
+    "flags": {
+      "odd_even": {
+        "flag": false,
+        "severity": "hard",
+        "value": 4e-05,
+        "threshold": 3.0,
+        "note": "weighted odd/even depth difference"
+      },
+      "secondary": {
+        "flag": false,
+        "severity": "hard",
+        "value": 2e-05,
+        "threshold": 3.0,
+        "note": "depth at phase 0.5"
+      },
+      "v_shape": {
+        "flag": false,
+        "severity": "soft",
+        "value": 1.04,
+        "threshold": 1.6,
+        "note": "central-third / full-window depth ratio"
+      },
+      "duration": {
+        "flag": false,
+        "severity": "soft",
+        "value": 0.12,
+        "threshold": 0.47,
+        "note": "duration vs solar-density limit"
+      },
+      "snr_low": {
+        "flag": false,
+        "severity": "soft",
+        "value": 12.4,
+        "threshold": 7.0,
+        "note": "candidate SNR"
+      },
+      "single_event": {
+        "flag": false,
+        "severity": "soft",
+        "value": 0.12,
+        "threshold": 0.5,
+        "note": "largest single-transit share of depth^2/sigma^2"
+      },
+      "few_transits": {
+        "flag": false,
+        "severity": "soft",
+        "value": 14.0,
+        "threshold": 3.0,
+        "note": "number of observed transits"
+      },
+      "harmonic": {
+        "flag": false,
+        "severity": "soft",
+        "value": null,
+        "threshold": 0.01,
+        "note": "no harmonic relation"
+      }
+    }
+  },
+  {
+    "star_id": "EPIC 212700926",
+    "period": 9.4883,
+    "period_err": 3e-05,
+    "t0": 0.7,
+    "duration": 0.15,
+    "depth": 0.002,
+    "snr": 10.5,
+    "sde": 8.9,
+    "n_transits": 7,
+    "detector": "tls_gp",
+    "fap": 0.015,
+    "confidence": 0.985,
+    "fap_lo": 0.005,
+    "fap_hi": 0.03,
+    "tier": "warning",
+    "rank": 2,
+    "notes": "stub fixture: Layer 2 showcase star, soft v-shape warning",
+    "flags": {
+      "odd_even": {
+        "flag": false,
+        "severity": "hard",
+        "value": 4e-05,
+        "threshold": 3.0,
+        "note": "weighted odd/even depth difference"
+      },
+      "secondary": {
+        "flag": false,
+        "severity": "hard",
+        "value": 2e-05,
+        "threshold": 3.0,
+        "note": "depth at phase 0.5"
+      },
+      "v_shape": {
+        "flag": true,
+        "severity": "soft",
+        "value": 1.82,
+        "threshold": 1.6,
+        "note": "central third is deeper than a flat-bottom box"
+      },
+      "duration": {
+        "flag": false,
+        "severity": "soft",
+        "value": 0.12,
+        "threshold": 0.47,
+        "note": "duration vs solar-density limit"
+      },
+      "snr_low": {
+        "flag": false,
+        "severity": "soft",
+        "value": 10.5,
+        "threshold": 7.0,
+        "note": "candidate SNR"
+      },
+      "single_event": {
+        "flag": false,
+        "severity": "soft",
+        "value": 0.12,
+        "threshold": 0.5,
+        "note": "largest single-transit share of depth^2/sigma^2"
+      },
+      "few_transits": {
+        "flag": false,
+        "severity": "soft",
+        "value": 7.0,
+        "threshold": 3.0,
+        "note": "number of observed transits"
+      },
+      "harmonic": {
+        "flag": false,
+        "severity": "soft",
+        "value": null,
+        "threshold": 0.01,
+        "note": "no harmonic relation"
+      }
+    }
+  },
+  {
+    "star_id": "KIC 6922244",
+    "period": 3.2,
+    "period_err": 1e-05,
+    "t0": 0.4,
+    "duration": 0.11,
+    "depth": 0.004,
+    "snr": 14.1,
+    "sde": 11.2,
+    "n_transits": 22,
+    "detector": "tls",
+    "fap": 0.04,
+    "confidence": 0.96,
+    "fap_lo": 0.02,
+    "fap_hi": 0.07,
+    "tier": "likely_fp",
+    "rank": 3,
+    "notes": "stub fixture: eclipsing-binary signature",
+    "flags": {
+      "odd_even": {
+        "flag": true,
+        "severity": "hard",
+        "value": 0.00082,
+        "threshold": 3.0,
+        "note": "odd and even depths differ at high significance"
+      },
+      "secondary": {
+        "flag": true,
+        "severity": "hard",
+        "value": 7.4,
+        "threshold": 3.0,
+        "note": "eclipse at phase 0.5"
+      },
+      "v_shape": {
+        "flag": false,
+        "severity": "soft",
+        "value": 1.04,
+        "threshold": 1.6,
+        "note": "central-third / full-window depth ratio"
+      },
+      "duration": {
+        "flag": false,
+        "severity": "soft",
+        "value": 0.12,
+        "threshold": 0.47,
+        "note": "duration vs solar-density limit"
+      },
+      "snr_low": {
+        "flag": false,
+        "severity": "soft",
+        "value": 12.4,
+        "threshold": 7.0,
+        "note": "candidate SNR"
+      },
+      "single_event": {
+        "flag": false,
+        "severity": "soft",
+        "value": 0.31,
+        "threshold": 0.5,
+        "note": "largest single-transit share"
+      },
+      "few_transits": {
+        "flag": false,
+        "severity": "soft",
+        "value": 14.0,
+        "threshold": 3.0,
+        "note": "number of observed transits"
+      },
+      "harmonic": {
+        "flag": false,
+        "severity": "soft",
+        "value": null,
+        "threshold": 0.01,
+        "note": "no harmonic relation"
+      }
+    }
+  }
+]

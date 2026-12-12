@@ -1,0 +1,57 @@
+{
+  "A": {
+    "github": "REPLACE_A",
+    "paths": [
+      "starforge/__init__.py",
+      "starforge/contracts.py",
+      "starforge/pipeline.py",
+      "starforge/rank/",
+      "starforge/decide/",
+      "run_pipeline.py",
+      "run_case_study.py",
+      "configs/",
+      "fixtures/",
+      "tests/integration/",
+      "tests/rank/",
+      "README.md",
+      "requirements.txt",
+      "pytest.ini",
+      "AGENTS.md",
+      "CODEOWNERS",
+      ".github/",
+      ".gitignore",
+      ".streamlit/",
+      "data/",
+      "results/",
+      "docs/",
+      "prompts/",
+      "tests/__init__.py"
+    ]
+  },
+  "B": {
+    "github": "REPLACE_B",
+    "paths": [
+      "starforge/data/",
+      "dashboard/",
+      "tests/data/"
+    ]
+  },
+  "C": {
+    "github": "REPLACE_C",
+    "paths": [
+      "starforge/detect/",
+      "starforge/pair/",
+      "tests/detect/",
+      "tests/pair/"
+    ]
+  },
+  "D": {
+    "github": "REPLACE_D",
+    "paths": [
+      "starforge/vet/",
+      "starforge/validate/",
+      "tests/vet/",
+      "tests/validate/"
+    ]
+  }
+}

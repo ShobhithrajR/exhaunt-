@@ -1,0 +1,41 @@
+{
+  "generated_by": "fixtures/make_fixtures.py",
+  "cadence_days": 0.020416666666666666,
+  "synthetic_lc": {
+    "star_id": "KIC 11904151",
+    "period": 5.0,
+    "t0": 1.2,
+    "depth": 0.003,
+    "duration": 0.12,
+    "n_points": 3500,
+    "cadence_days": 0.020416666666666666,
+    "note": "correlated noise, systematics, three positive flares"
+  },
+  "synthetic_pair": {
+    "star_id": "EPIC 212700926",
+    "period1": 9.4883,
+    "t01": 0.7,
+    "depth1": 0.002,
+    "duration1": 0.15,
+    "period2": 9.4835,
+    "t02": 5.310034722222222,
+    "depth2": 0.0015,
+    "duration2": 0.14,
+    "phase_offset_deg": 175.0,
+    "n_points": 3500,
+    "cadence_days": 0.020416666666666666,
+    "note": "two near-equal periods, the Layer 2 showcase"
+  },
+  "synthetic_eb": {
+    "star_id": "KIC 6922244",
+    "period": 3.2,
+    "t0": 0.4,
+    "depth_primary": 0.004,
+    "depth_secondary": 0.0025,
+    "depth_even": 0.003,
+    "duration": 0.11,
+    "n_points": 3500,
+    "cadence_days": 0.020416666666666666,
+    "note": "secondary eclipse plus odd/even depth difference"
+  }
+}

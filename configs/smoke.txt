@@ -1,0 +1,7 @@
+# Five Kepler hot-Jupiter hosts for the smoke run.
+# VERIFY each id on MAST before relying on it; replace freely, one id per line.
+KIC 11904151
+KIC 6922244
+KIC 8191672
+KIC 5780885
+KIC 10874614

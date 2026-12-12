@@ -138,7 +138,7 @@ def level_strip_figure(curve, candidate, max_points=6000):
     trend = np.asarray(curve.get("trend", np.ones_like(raw)), dtype=float)
     counts = data_access.level_counts(curve)
 
-    fig, axes = plt.subplots(1, 4, figsize=(15.5, 3.8), constrained_layout=True)
+    fig, axes = plt.subplots(1, 4, figsize=(15.0, 3.8), constrained_layout=True)
     stride = max(1, int(np.ceil(time_in.size / max_points)))
 
     used = stage == 0

@@ -149,6 +149,8 @@ def load_star(star_id, mission, cache_dir="data/cache", author=None, offline=Fal
         input_time = input_time[in_window]
         input_flux = input_flux[in_window]
         keep_quality_nan = keep_quality_nan[in_window]
+        n_quality = int(quality_bad[in_window].sum())
+        n_nan = int(nan_bad[in_window].sum())
 
     cadence = float(np.median(np.diff(time))) if time.size > 1 else float("nan")
     meta = {

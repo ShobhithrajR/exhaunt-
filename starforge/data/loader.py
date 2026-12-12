@@ -26,7 +26,7 @@ _CACHE_KEYS = ("time", "flux", "flux_err", "quality", "star_id", "mission",
 
 
 def _cache_path(cache_dir, star_id, mission, author):
-    return Path(cache_dir) / f"{slugify(star_id)}_{mission}_{author or 'default'}.npz"
+    return Path(cache_dir) / f"{slugify(star_id)}_{mission}_{(author or 'default').lower()}.npz"
 
 
 def _download(star_id, mission, author):

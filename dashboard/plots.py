@@ -83,8 +83,6 @@ def three_panel_figure(curve, candidate, max_points=6000):
     flat = np.asarray(curve["flux_flat"], dtype=float)
     trend = np.asarray(curve.get("trend", np.ones_like(raw)), dtype=float)
     period = float(candidate.get("period") or np.nan)
-    t0 = float(candidate.get("t0") or np.nan)
-    duration = float(candidate.get("duration") or np.nan)
 
     stride = max(1, int(np.ceil(time.size / max_points)))
     fig, axes = plt.subplots(1, 3, figsize=(15.0, 4.1), constrained_layout=True)

@@ -73,8 +73,35 @@ def load_star_curve(candidate: dict):
     path = results_dir() / "stars" / f"{star_slug(candidate)}.npz"
     if not path.exists():
         return None
-    data = np.load(path)
-    return {key: np.asarray(data[key], dtype=float) for key in data.files}
+    with np.load(path) as data:
+        return {key: np.asarray(data[key], dtype=int if key == "stage" else float)
+                for key in data.files}
+
+
+LEVEL_KEYS = ("time_in", "flux_in", "stage")
+
+
+def has_level_strip(curve: dict) -> bool:
+    """True when the npz carries the input arrays and per-point stage codes."""
+    if curve is None or any(key not in curve for key in LEVEL_KEYS):
+        return False
+    n_in = np.asarray(curve["time_in"]).size
+    return (n_in > 0 and np.asarray(curve["flux_in"]).size == n_in
+            and np.asarray(curve["stage"]).size == n_in)
+
+
+def level_counts(curve: dict) -> dict:
+    """Removal counts for the level-strip captions. Missing counts fall back to stage."""
+    stage = np.asarray(curve["stage"]).astype(int)
+    return {
+        "n_in": int(stage.size),
+        "n_kept": int(np.asarray(curve.get("flux_raw", [])).size),
+        "n_quality": int(curve["n_quality"]) if "n_quality" in curve
+        else int(np.sum(stage == 1)),
+        "n_nan": int(curve["n_nan"]) if "n_nan" in curve else 0,
+        "n_clipped": int(curve["n_clipped"]) if "n_clipped" in curve
+        else int(np.sum(stage == 2)),
+    }
 
 
 def fold(time, flux, period, t0):

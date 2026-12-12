@@ -25,6 +25,11 @@ Record install results, timings and API field names here when the prompt asks fo
 - `lightkurve.search_lightcurve(target, radius=None, exptime=None, cadence=None,
   mission=('Kepler','K2','TESS'), author=None, ...)`; `SearchResult.download_all()`
   returns a `LightCurveCollection` with `.stitch()`.
+- Offline `stitch()` check (`LightCurveCollection([lc1, lc2]).stitch()`) returns a
+  `LightCurve` with `time`, `flux`, `quality` and `PRODUCT` preserved (lightkurve 2.6.0).
+- Live MAST download not verified here: the network test was started and hung on the
+  MAST request for over 15 minutes with no output, then stopped. `pytest.ini` skips
+  `@pytest.mark.network`, so no download timing is quoted until it is measured.
 - `pytest tests/data/test_loader.py -q` -> 8 passed, 1 network test deselected.
 - `pytest tests/data/test_clean.py -q -s` -> 5 passed.
 - Depth preservation measured on `fixtures/synthetic_lc.npz`, 7.3 d period,

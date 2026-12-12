@@ -17,14 +17,20 @@ STUB banner. It never recomputes science. Folding and binning are display operat
 
 ## Quick check (the acceptance contract)
 
-Selecting a candidate shows, in one view:
+Selecting a candidate shows the level strip in one view, each panel captioned with
+what changed:
 
-1. raw flux with the fitted trend;
-2. cleaned/flattened flux;
-3. phase-folded transit, binned, with the in-transit window shaded;
-4. first-pass periodogram with the candidate period marked;
-5. the full flag table (including “not evaluated”);
-6. confidence = 1 − empirical FAP with the stored 95% interval.
+1. input raw with every dropped point still visible: quality/NaN drops as grey `x`,
+   clipped positive outliers (flares) as orange `x`, plus the removal counts;
+2. screened raw with the fitted trend overlaid;
+3. cleaned/flattened flux (`flux_raw / trend`);
+4. phase-folded transit, binned, with the in-transit window shaded;
+5. first-pass periodogram with the candidate period marked;
+6. the full flag table (including "not evaluated");
+7. confidence = 1 - empirical FAP with the stored 95% interval.
+
+Older star files without `time_in`/`flux_in`/`stage` fall back to the three-panel
+view (raw + trend, cleaned, folded) with an information message, never an error.
 
 Full checklist: `docs/DASHBOARD.md`.
 

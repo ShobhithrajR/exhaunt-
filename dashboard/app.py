@@ -124,7 +124,8 @@ def page_leaderboard(candidates):
 
 def page_quick_check(candidates):
     st.subheader("Candidate quick check")
-    st.caption("One screen per candidate: raw flux with trend, cleaned flux, folded transit.")
+    st.caption("One screen per candidate: input raw with every dropped point marked, "
+               "screened raw with the trend, cleaned/flattened flux, folded transit.")
     if not candidates:
         st.info("No candidates to inspect yet.")
         return
@@ -148,7 +149,13 @@ def page_quick_check(candidates):
     cols[6].metric("Transits", candidate.get("n_transits", "—"))
     cols[7].metric("Detector", candidate.get("detector", "—"))
 
-    st.pyplot(plots.three_panel_figure(curve, candidate))
+    if da.has_level_strip(curve):
+        st.pyplot(plots.level_strip_figure(curve, candidate))
+    else:
+        st.pyplot(plots.three_panel_figure(curve, candidate))
+        st.info("This star file has no level-strip arrays (time_in, flux_in, stage), "
+                "so it shows raw + trend / cleaned / folded instead. Re-run "
+                "run_pipeline.py to regenerate results/stars/<slug>.npz.")
 
     left, right = st.columns([1.05, 1.0])
     with left:
